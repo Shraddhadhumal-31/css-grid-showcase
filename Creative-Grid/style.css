@@ -1,0 +1,340 @@
+/* Common CSS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+}
+
+.pageHeader,
+.pageFooter {
+    background-color: #202940;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+.pageHeader p {
+    margin-top: 10px;
+}
+
+h2 {
+    text-align: center;
+    margin: 35px 0 20px;
+    color: #202940;
+}
+
+/* Common Grid Properties */
+
+.blogGrid,
+.animalGrid,
+.landscapeGrid,
+.portraitGrid,
+.responsiveGrid {
+    display: grid;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto 40px;
+    gap: 10px;
+}
+
+img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    min-width: 0;
+    min-height: 0;
+}
+
+
+/* 1. Creative Blog Grid */
+
+.blogGrid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, 200px);
+}
+
+.blogCard {
+    position: relative;
+    overflow: hidden;
+    border-radius: 5px;
+}
+
+.blogText {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 20px;
+    color: white;
+    background: linear-gradient(transparent, #000000cc);
+}
+
+.blogText p {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.winter {
+    grid-area: 1 / 1 / 2 / 3;
+}
+
+.city {
+    grid-area: 1 / 3 / 2 / 5;
+}
+
+.ocean {
+    grid-area: 2 / 1 / 4 / 3;
+}
+
+.building {
+    grid-area: 2 / 3 / 3 / 4;
+}
+
+.horizon {
+    grid-area: 2 / 4 / 3 / 5;
+}
+
+.water {
+    grid-area: 3 / 3 / 4 / 4;
+}
+
+.cafe {
+    grid-area: 3 / 4 / 4 / 5;
+}
+
+
+/* 2. Circular Animal Grid */
+
+.animalGrid {
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(2, 220px);
+    background-color: #ffdc55;
+    padding: 25px;
+    justify-items: center;
+    align-items: center;
+}
+
+.animalGrid img {
+    width: 100%;
+    max-width: 210px;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    border: 5px solid white;
+}
+
+.wolf {
+    grid-area: 1 / 1 / 2 / 3;
+}
+
+.tiger {
+    grid-area: 1 / 3 / 2 / 5;
+}
+
+.lion {
+    grid-area: 1 / 5 / 2 / 7;
+}
+
+.dog {
+    grid-area: 2 / 2 / 3 / 4;
+}
+
+.bear {
+    grid-area: 2 / 4 / 3 / 6;
+}
+
+
+/* 3. Diagonal Landscape Grid */
+
+.landscapeGrid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 250px);
+    gap: 5px;
+    background-color: white;
+}
+
+.lake {
+    grid-area: 1 / 1 / 2 / 2;
+    clip-path: polygon(0 0, 100% 0, 80% 100%, 0 100%);
+}
+
+.bridge {
+    grid-area: 1 / 2 / 2 / 3;
+    clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.mountain {
+    grid-area: 2 / 1 / 3 / 2;
+    clip-path: polygon(0 0, 80% 0, 100% 100%, 0 100%);
+}
+
+.sunset {
+    grid-area: 2 / 2 / 3 / 3;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 20% 100%);
+}
+
+
+/* 4. Artistic Portrait Grid */
+
+.portraitGrid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 150px);
+    gap: 5px;
+    background-color: #202020;
+    padding: 5px;
+}
+
+.portrait1 {
+    grid-area: 1 / 1 / 3 / 2;
+}
+
+.portrait2 {
+    grid-area: 1 / 2 / 2 / 4;
+}
+
+.portrait3 {
+    grid-area: 1 / 4 / 3 / 5;
+}
+
+.portrait4 {
+    grid-area: 2 / 2 / 4 / 3;
+}
+
+.portrait5 {
+    grid-area: 2 / 3 / 3 / 4;
+}
+
+.portrait6 {
+    grid-area: 3 / 1 / 5 / 2;
+}
+
+.portrait7 {
+    grid-area: 3 / 3 / 5 / 5;
+}
+
+.portrait8 {
+    grid-area: 4 / 2 / 5 / 3;
+}
+
+/* Add an extra row for the ninth portrait */
+
+.portrait9 {
+    grid-area: 5 / 1 / 6 / 5;
+    height: 200px;
+}
+
+
+/* 5. Responsive CSS Grid */
+
+.responsiveGrid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 60px 250px 150px 80px;
+
+    grid-template-areas:
+        "NAV NAV NAV NAV"
+        "SIDE MAIN MAIN MAIN"
+        "SIDE C1 C2 C3"
+        "SIDE FOOT FOOT FOOT";
+
+    gap: 8px;
+}
+
+.responsiveGrid > * {
+    display: grid;
+    place-items: center;
+    border-radius: 5px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.navbar {
+    grid-area: NAV;
+    background-color: #a7ffeb;
+}
+
+.sidebar {
+    grid-area: SIDE;
+    background-color: #18ffff;
+}
+
+.main {
+    grid-area: MAIN;
+    background-color: #84ffff;
+}
+
+.content1 {
+    grid-area: C1;
+    background-color: #6fffd2;
+}
+
+.content2 {
+    grid-area: C2;
+    background-color: #64ffda;
+}
+
+.content3 {
+    grid-area: C3;
+    background-color: #73ffba;
+}
+
+.footer {
+    grid-area: FOOT;
+    background-color: #1de9b6;
+}
+
+
+/* Responsive Design */
+
+@media screen and (max-width: 600px) {
+
+    .blogGrid,
+    .portraitGrid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: none;
+        grid-auto-rows: 200px;
+    }
+
+    .blogGrid > *,
+    .portraitGrid > * {
+        grid-area: auto;
+    }
+
+    .animalGrid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: none;
+        grid-auto-rows: auto;
+    }
+
+    .animalGrid img {
+        grid-area: auto;
+    }
+
+    .bear {
+        grid-column: 1 / 3 !important;
+    }
+
+    .landscapeGrid {
+        grid-template-rows: repeat(2, 180px);
+    }
+
+    .responsiveGrid {
+        grid-template-columns: 1fr;
+        grid-template-rows: 60px 80px 200px
+                            100px 100px 100px 80px;
+
+        grid-template-areas:
+            "NAV"
+            "SIDE"
+            "MAIN"
+            "C1"
+            "C2"
+            "C3"
+            "FOOT";
+    }
+}
